@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { ThemeProvider } from "./ThemeContext";
 import { ToastProvider } from "./ToastContext";
 import { NoiseOverlay } from "./components/NoiseOverlay";
+import { CursorSpotlight } from "./components/CursorSpotlight";
 import { TelemetryTile } from "./components/TelemetryTile";
 import { IdentityTile } from "./components/IdentityTile";
 import { ExperienceTile } from "./components/ExperienceTile";
@@ -15,19 +17,34 @@ import { PROJECTS, PROFILE } from "./data";
 export default function App() {
 
   useEffect(() => {
-    const lenis = new Lenis({ wrapper: document.querySelector(":root") as HTMLElement, duration: 1.2 });
+    const lenis = new Lenis({
+      duration: 1.2,
+      autoRaf: true,
+      allowNestedScroll: true,
+      respectReducedMotion: true,
+    });
     return () => lenis.destroy();
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
+    <LayoutGroup id="portfolio">
     <OverlayProvider>
     <ThemeProvider>
       <ToastProvider>
         <NoiseOverlay />
+        <CursorSpotlight />
         <div className="flex min-h-screen flex-col relative overflow-x-clip">
           <main className="relative z-10 flex flex-1 flex-col px-4 pb-6 sm:px-6">
             <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-              <section id="top" className="bento-top relative mx-auto w-full max-w-6xl">
+              <motion.section
+                id="top"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ type: "spring", stiffness: 240, damping: 24 }}
+                className="bento-top relative mx-auto w-full max-w-6xl"
+              >
                 <IdentityTile />
                 <TelemetryTile />
                 <div className="relative z-10 flex flex-col items-start gap-2 sm:flex-row sm:items-center">
@@ -47,7 +64,7 @@ export default function App() {
                     </a>
                   </div>
                 </div>
-              </section>
+              </motion.section>
 
               <section id="projects" className="bento-grid relative mx-auto w-full max-w-7xl">
                 <div className="bento-cell relative col-span-2 row-span-2">
@@ -67,7 +84,15 @@ export default function App() {
                     {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} />)}
                   </div>
                 </div>
-                <div className="bento-cell relative col-span-2"><ExperienceTile /></div>
+                <motion.div
+                  className="bento-cell relative col-span-2"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ type: "spring", stiffness: 240, damping: 24 }}
+                >
+                  <ExperienceTile />
+                </motion.div>
                 <div className="bento-cell relative col-end-4 z-30"><Dock /></div>
               </section>
 
@@ -88,5 +113,7 @@ export default function App() {
       </ToastProvider>
     </ThemeProvider>
     </OverlayProvider>
+    </LayoutGroup>
+    </MotionConfig>
   );
 }

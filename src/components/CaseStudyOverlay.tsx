@@ -13,16 +13,27 @@ const ACCENTS: Record<string, string> = {
 
 export function CaseStudyOverlay({ project, onClose }: { project: Project; onClose: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto case-study bg-surface-1 p-0 text-ink">
-      <button
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="case-study fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain bg-surface-1 p-0 text-ink"
+      data-lenis-prevent
+    >
+      <motion.button
+        type="button"
         onClick={onClose}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
+        transition={{ type: "spring", stiffness: 420, damping: 20 }}
         className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-surface-2 text-muted transition hover:bg-white/8 hover:text-ink"
         aria-label="Close case study"
       >
         <X className="size-4" />
-      </button>
+      </motion.button>
 
-      <motion.div layoutId="project-card" className="relative my-8 w-full max-w-3xl self-center">
+      <motion.div layoutId={`project-card-${project.id}`} className="relative my-8 w-full max-w-3xl self-center">
         <div className="rounded-2xl border border-white/10 bg-surface-2 p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
@@ -55,6 +66,6 @@ export function CaseStudyOverlay({ project, onClose }: { project: Project; onClo
         <span className="text-xs text-muted">·</span>
         <span className="text-xs text-muted">{project.tech.length} tech tags</span>
       </div>
-    </div>
+    </motion.div>
   );
 }

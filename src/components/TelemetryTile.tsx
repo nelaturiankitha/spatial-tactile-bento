@@ -35,14 +35,17 @@ export function TelemetryTile() {
         </div>
         <div className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 p-1">
           {MODES.map((m) => (
-            <button
+            <motion.button
               key={m.id}
               onClick={() => setMode(m.id)}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 20 }}
               className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${mode === m.id ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`}
             >
               <span className="text-base">{m.icon}</span>
               {m.label}
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>

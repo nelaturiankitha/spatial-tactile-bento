@@ -12,3 +12,30 @@
   html { scroll-behavior: smooth; background: #0b0b0c; }
   body { background: #0b0b0c; color: #e7e7ea; }
 }
+
+.spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.12), transparent 70%);
+  filter: blur(1rem);
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .spotlight { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

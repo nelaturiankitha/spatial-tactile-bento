@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { AnimatePresence } from "framer-motion";
 import type { Project } from "../data/types";
 import { CaseStudyOverlay } from "./CaseStudyOverlay";
 
@@ -17,7 +18,9 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
   return (
     <OverlayCtx.Provider value={{ open, close }}>
       {children}
-      {project && <CaseStudyOverlay project={project} onClose={close} />}
+      <AnimatePresence initial={false}>
+        {project && <CaseStudyOverlay key={project.id} project={project} onClose={close} />}
+      </AnimatePresence>
     </OverlayCtx.Provider>
   );
 }
