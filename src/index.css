@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #e7e7ea;
+  --color-muted: #8b8f98;
+  --color-surface-1: #151517;
+  --color-surface-2: #1a1a1c;
+  --color-surface-3: #222226;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: #0b0b0c; }
+  body { background: #0b0b0c; color: #e7e7ea; }
+}
