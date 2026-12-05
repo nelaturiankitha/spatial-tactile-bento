@@ -6,11 +6,14 @@ import { ThemeProvider } from "./ThemeContext";
 import { ToastProvider } from "./ToastContext";
 import { NoiseOverlay } from "./components/NoiseOverlay";
 import { CursorSpotlight } from "./components/CursorSpotlight";
+import { CmdKPalette } from "./components/CmdKPalette";
+import { Dock } from "./components/Dock";
 import { ProjectCard } from "./components/ProjectCard";
 import { ExperienceTile } from "./components/ExperienceTile";
 import { OverlayProvider } from "./components/OverlayContext";
 import { EXPERIENCE, PROFILE, PROJECTS, SKILLS } from "./data";
 
+const portraitSrc = `${import.meta.env.BASE_URL}ankitha-portrait.jpg`;
 const linkedinUrl = PROFILE.linkedin.startsWith("http")
   ? PROFILE.linkedin
   : `https://${PROFILE.linkedin}`;
@@ -71,6 +74,7 @@ export default function App() {
                     <div className="hero-atmosphere" aria-hidden="true">
                       <div className="hero-grid-lines" />
                       <div className="hero-glow" />
+                      <div className="hero-light-bars"><span /><span /></div>
                     </div>
                     <div className="hero-content">
                       <p className="eyebrow hero-eyebrow">
@@ -96,28 +100,37 @@ export default function App() {
                         </div>
 
                         <motion.aside
-                          className="hero-visual"
-                          aria-label="Engineering focus: Java, cloud platforms, and reliable systems"
+                          className="hero-visual portrait-visual"
+                          aria-label="Portrait of Ankitha Nelaturi"
                           initial={{ opacity: 0, scale: 0.96 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.25, duration: 1, ease: [0.16, 1, 0.3, 1] }}
                         >
-                          <div className="orbit orbit-one" />
-                          <div className="orbit orbit-two" />
-                          <div className="orbit-core"><span>AN</span></div>
-                          <span className="orbit-label orbit-label-top">JAVA / CLOUD</span>
-                          <span className="orbit-label orbit-label-bottom">RELIABLE BY DESIGN</span>
-                          <span className="orbit-satellite" />
-                          <div className="focus-card">
-                            <div className="focus-card-head">
-                              <span>Engineering focus</span>
-                              <span>01 — 03</span>
+                          <motion.div
+                            className="portrait-card"
+                            whileHover={{ rotateX: 1.2, rotateY: -1.6, y: -4 }}
+                            transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                            style={{ transformPerspective: 1200 }}
+                          >
+                            <figure className="portrait-frame">
+                              <img
+                                src={portraitSrc}
+                                alt="Ankitha smiling in front of an illustrated mural, crimson arches, and a red railing."
+                                fetchPriority="high"
+                                decoding="async"
+                              />
+                              <figcaption className="portrait-caption">
+                                <span className="portrait-caption-mark" aria-hidden="true" />
+                                <span className="portrait-caption-name">ANKITHA NELATURI</span>
+                                <span className="portrait-caption-role">SOFTWARE / CLOUD / PRODUCT</span>
+                              </figcaption>
+                            </figure>
+                            <div className="portrait-card-meta">
+                              <span><i /> DUBLIN, IRELAND</span>
+                              <span>JAVA · AWS · SYSTEMS</span>
                             </div>
-                            <strong>Build for the moment after launch.</strong>
-                            <div className="focus-tags">
-                              <span>APIs</span><span>Cloud</span><span>Reliability</span>
-                            </div>
-                          </div>
+                            <span className="portrait-stamp" aria-hidden="true">AN / 01</span>
+                          </motion.div>
                         </motion.aside>
                       </div>
                       <div className="hero-foot">
@@ -236,6 +249,8 @@ export default function App() {
                   <a href="#top">Back to top <ArrowUpRight size={13} /></a>
                 </footer>
               </div>
+              <Dock />
+              <CmdKPalette />
             </ToastProvider>
           </ThemeProvider>
         </OverlayProvider>
