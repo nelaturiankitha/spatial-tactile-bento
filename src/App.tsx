@@ -1,24 +1,31 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { ArrowDown, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import { ThemeProvider } from "./ThemeContext";
 import { ToastProvider } from "./ToastContext";
 import { NoiseOverlay } from "./components/NoiseOverlay";
 import { CursorSpotlight } from "./components/CursorSpotlight";
-import { TelemetryTile } from "./components/TelemetryTile";
-import { IdentityTile } from "./components/IdentityTile";
-import { ExperienceTile } from "./components/ExperienceTile";
 import { ProjectCard } from "./components/ProjectCard";
-import { CmdKPalette } from "./components/CmdKPalette";
-import { Dock } from "./components/Dock";
+import { ExperienceTile } from "./components/ExperienceTile";
 import { OverlayProvider } from "./components/OverlayContext";
-import { PROJECTS, PROFILE } from "./data";
+import { EXPERIENCE, PROFILE, PROJECTS, SKILLS } from "./data";
+
+const linkedinUrl = PROFILE.linkedin.startsWith("http")
+  ? PROFILE.linkedin
+  : `https://${PROFILE.linkedin}`;
+
+const HIGHLIGHTS = [
+  { value: "99.9%", label: "platform availability sustained" },
+  { value: "30+", label: "production incidents resolved" },
+  { value: "35%", label: "faster restoration time" },
+];
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function App() {
-
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       autoRaf: true,
       allowNestedScroll: true,
       respectReducedMotion: true,
@@ -28,92 +35,211 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <LayoutGroup id="portfolio">
-    <OverlayProvider>
-    <ThemeProvider>
-      <ToastProvider>
-        <NoiseOverlay />
-        <CursorSpotlight />
-        <div className="flex min-h-screen flex-col relative overflow-x-clip">
-          <main className="relative z-10 flex flex-1 flex-col px-4 pb-6 sm:px-6">
-            <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-              <motion.section
-                id="top"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ type: "spring", stiffness: 240, damping: 24 }}
-                className="bento-top relative mx-auto w-full max-w-6xl"
-              >
-                <IdentityTile />
-                <TelemetryTile />
-                <div className="relative z-10 flex flex-col items-start gap-2 sm:flex-row sm:items-center">
-                  <div>
-                    <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">Hero · Personal</p>
-                    <h1 className="mb-2 text-4xl font-black tracking-tight sm:text-6xl">{PROFILE.name}</h1>
-                    <p className="text-base sm:text-xl text-muted leading-relaxed">{PROFILE.tagline}</p>
-                  </div>
-                  <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
-                    <a href={`mailto:${PROFILE.email}`} className="flex items-center gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-2.5 text-sm font-semibold text-emerald-400 transition hover:bg-emerald-400/25">
-                      <svg className="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.884l7.997-4.004M2.003 19.884l10-10v10.002H2.003zm12.086-10.002l10 10-10 10H2.003l10-10z"/></svg>
-                      {PROFILE.email}
-                    </a>
-                    <a href="#projects" className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-muted transition hover:bg-white/8 hover:text-ink">
-                      <svg className="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9a2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 8z"/><path d="M6 12h6"/></svg>
-                      Projects
-                    </a>
-                  </div>
-                </div>
-              </motion.section>
+      <LayoutGroup id="portfolio">
+        <OverlayProvider>
+          <ThemeProvider>
+            <ToastProvider>
+              <div className="portfolio-shell">
+                <NoiseOverlay />
+                <CursorSpotlight />
+                <header className="site-nav">
+                  <a className="site-brand" href="#top" aria-label={`${PROFILE.name}, home`}>
+                    <span className="site-brand-mark">AN</span>
+                    <span className="site-brand-copy">
+                      <strong>{PROFILE.name}</strong>
+                      <small>{PROFILE.role}</small>
+                    </span>
+                  </a>
+                  <nav className="site-nav-links" aria-label="Main navigation">
+                    <a href="#work">Work <span>0{PROJECTS.length}</span></a>
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                  </nav>
+                  <a className="nav-contact" href={`mailto:${PROFILE.email}`}>
+                    Let&apos;s talk <ArrowUpRight size={15} strokeWidth={1.7} />
+                  </a>
+                </header>
 
-              <section id="projects" className="bento-grid relative mx-auto w-full max-w-7xl">
-                <div className="bento-cell relative col-span-2 row-span-2">
-                  <IdentityTile />
-                  <div className="relative z-10 h-full w-full rounded-2xl border border-white/10 bg-surface-2 p-6 text-ink">
-                    <div className="flex items-center gap-2 text-[0.55rem] uppercase tracking-[0.18em] text-muted">Value prop</div>
-                    <p className="mt-1.5 text-sm leading-relaxed">{PROFILE.tagline}</p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {["Java", "Spring Boot", "React", "TypeScript", "Cloud", "Customer Support"].map((t) => <span key={t} className="rounded-md bg-white/5 px-2 py-0.5 text-[0.6rem] font-semibold text-muted">{t}</span>)}
+                <main>
+                  <motion.section
+                    id="top"
+                    className="hero-section"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: [0.22, 0.61, 0.36, 1] }}
+                  >
+                    <div className="hero-atmosphere" aria-hidden="true">
+                      <div className="hero-grid-lines" />
+                      <div className="hero-glow" />
                     </div>
-                  </div>
-                </div>
-                <div className="bento-cell"><TelemetryTile /></div>
-                <div className="bento-cell relative col-span-2">
-                  <h2 className="mb-4 flex items-center gap-2 text-sm font-black uppercase tracking-[0.16em] text-muted"><img src="/favicon.svg" alt="" className="size-4" />Featured projects</h2>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} />)}
-                  </div>
-                </div>
-                <motion.div
-                  className="bento-cell relative col-span-2"
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ type: "spring", stiffness: 240, damping: 24 }}
-                >
-                  <ExperienceTile />
-                </motion.div>
-                <div className="bento-cell relative col-end-4 z-30"><Dock /></div>
-              </section>
+                    <div className="hero-content">
+                      <p className="eyebrow hero-eyebrow">
+                        <span className="availability-dot" />
+                        Software engineer <i /> {PROFILE.timezone}
+                      </p>
+                      <div className="hero-grid">
+                        <div className="hero-copy">
+                          <h1>
+                            Thoughtful software.
+                            <br />
+                            <em>Lasting impact.</em>
+                          </h1>
+                          <p className="hero-summary">{PROFILE.summary}</p>
+                          <div className="hero-actions">
+                            <a className="button-primary" href="#work">
+                              Explore selected work <ArrowDown size={16} />
+                            </a>
+                            <a className="button-quiet" href={`mailto:${PROFILE.email}`}>
+                              <Mail size={15} /> Say hello
+                            </a>
+                          </div>
+                        </div>
 
-              <footer id="contact" className="relative z-10 mx-auto w-full max-w-6xl">
-                <div className="flex flex-col gap-4 text-sm text-muted sm:flex-row sm:items-end sm:justify-between">
-                  <div><h2 className="font-black text-lg">Let's talk.</h2><p className="text-muted">Open to Dublin roles in tech and customer support.</p></div>
-                  <div className="flex gap-4">
-                    <a href={`mailto:${PROFILE.email}`} className="flex items-center gap-2 transition hover:text-ink"><svg className="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.884l7.997-4.004M2.003 19.884l10-10v10.002H2.003zm12.086-10.002l10 10-10 10H2.003l10-10z"/></svg>{PROFILE.email}</a>
-                    <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 transition hover:text-ink"><svg className="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h9a2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 8z"/><path d="M6 12h6"/></svg>{PROFILE.phone}</a>
-                    <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 transition hover:text-ink"><svg className="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-5 2v2H7v-2h7zm-2 3.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-5 2a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>LinkedIn</a>
-                  </div>
-                </div>
-              </footer>
-            </div>
-          </main>
-          <CmdKPalette />
-        </div>
-      </ToastProvider>
-    </ThemeProvider>
-    </OverlayProvider>
-    </LayoutGroup>
+                        <motion.aside
+                          className="hero-visual"
+                          aria-label="Engineering focus: Java, cloud platforms, and reliable systems"
+                          initial={{ opacity: 0, scale: 0.96 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ delay: 0.25, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          <div className="orbit orbit-one" />
+                          <div className="orbit orbit-two" />
+                          <div className="orbit-core"><span>AN</span></div>
+                          <span className="orbit-label orbit-label-top">JAVA / CLOUD</span>
+                          <span className="orbit-label orbit-label-bottom">RELIABLE BY DESIGN</span>
+                          <span className="orbit-satellite" />
+                          <div className="focus-card">
+                            <div className="focus-card-head">
+                              <span>Engineering focus</span>
+                              <span>01 — 03</span>
+                            </div>
+                            <strong>Build for the moment after launch.</strong>
+                            <div className="focus-tags">
+                              <span>APIs</span><span>Cloud</span><span>Reliability</span>
+                            </div>
+                          </div>
+                        </motion.aside>
+                      </div>
+                      <div className="hero-foot">
+                        <span>BACKEND · CLOUD · PRODUCT ENGINEERING</span>
+                        <a href="#work">Scroll to explore <span className="hero-foot-line" /></a>
+                      </div>
+                    </div>
+                  </motion.section>
+
+                  <section id="work" className="work-section section-shell">
+                    <div className="section-heading">
+                      <div>
+                        <p className="eyebrow"><span>01</span> / Selected work</p>
+                        <h2>Useful things,<br /><em>built carefully.</em></h2>
+                      </div>
+                      <p className="section-intro">
+                        A selection of verified projects—from cloud deployments to practical APIs.
+                        Open a case study for the implementation details.
+                      </p>
+                    </div>
+                    <div className="work-grid">
+                      {PROJECTS.map((project, index) => (
+                        <ProjectCard key={project.id} p={project} index={index} />
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className="impact-section" aria-label="Selected engineering outcomes">
+                    <div className="impact-inner">
+                      <p className="eyebrow"><span>02</span> / Selected outcomes <i>· Fenergo</i></p>
+                      <div className="impact-grid">
+                        {HIGHLIGHTS.map((highlight) => (
+                          <motion.div
+                            className="impact-item"
+                            key={highlight.value}
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: "some" }}
+                            transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                          >
+                            <strong>{highlight.value}</strong>
+                            <span>{highlight.label}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="about" className="about-section section-shell">
+                    <div className="about-intro">
+                      <div>
+                        <p className="eyebrow"><span>03</span> / About</p>
+                        <h2>Curiosity, craft,<br /><em>and follow-through.</em></h2>
+                      </div>
+                      <div className="about-copy">
+                        <p>{PROFILE.tagline}</p>
+                        <p>
+                          I enjoy the full arc of engineering: understanding the problem,
+                          shaping a maintainable solution, and staying close to it in production.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="about-details">
+                      <div className="about-current">
+                        <p className="eyebrow">Currently</p>
+                        <h3>{EXPERIENCE[0].title}</h3>
+                        <p>{EXPERIENCE[0].company} <span>·</span> {EXPERIENCE[0].period}</p>
+                        <div className="about-location"><MapPin size={14} /> {PROFILE.timezone}</div>
+                      </div>
+                      <div className="about-skills">
+                        <p className="eyebrow">Tools I work with</p>
+                        <div className="skill-cloud">
+                          {[...SKILLS.languages.slice(0, 6), ...SKILLS.frameworks.slice(0, 5), ...SKILLS.cloudDevops.slice(0, 3)].map((skill) => (
+                            <span key={skill}>{skill}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section id="experience" className="experience-section section-shell">
+                    <div className="section-heading experience-heading">
+                      <div>
+                        <p className="eyebrow"><span>04</span> / Experience</p>
+                        <h2>Work that keeps<br /><em>getting better.</em></h2>
+                      </div>
+                      <p className="section-intro">
+                        Product engineering, production support, and continuous learning across
+                        teams and technologies.
+                      </p>
+                    </div>
+                    <ExperienceTile />
+                  </section>
+
+                  <section id="contact" className="contact-section section-shell">
+                    <p className="eyebrow"><span>05</span> / Next chapter</p>
+                    <div className="contact-main">
+                      <h2>Let&apos;s make<br /><em>something matter.</em></h2>
+                      <div className="contact-details">
+                        <p>Open to Dublin roles in software engineering and customer support.</p>
+                        <a className="contact-email" href={`mailto:${PROFILE.email}`}>
+                          {PROFILE.email} <ArrowUpRight size={18} />
+                        </a>
+                        <div className="social-links">
+                          <a href={linkedinUrl} target="_blank" rel="noreferrer"><ArrowUpRight size={15} /> LinkedIn</a>
+                          <a href="https://github.com/nelaturiankitha" target="_blank" rel="noreferrer"><ArrowUpRight size={15} /> GitHub</a>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </main>
+
+                <footer className="site-footer">
+                  <a href="#top">{PROFILE.name}<span> · {PROFILE.role}</span></a>
+                  <span>© {CURRENT_YEAR} · Built with care</span>
+                  <a href="#top">Back to top <ArrowUpRight size={13} /></a>
+                </footer>
+              </div>
+            </ToastProvider>
+          </ThemeProvider>
+        </OverlayProvider>
+      </LayoutGroup>
     </MotionConfig>
   );
 }

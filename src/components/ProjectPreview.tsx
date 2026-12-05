@@ -1,65 +1,75 @@
 import type { ReactNode } from "react";
 
-
 export function ProjectPreview({ id }: { id: string }): ReactNode {
-  const commonPreview = (
-    <div className="preview-canvas absolute inset-0">
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/5">
-          <svg className="h-8 w-8 text-white/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2}><circle cx="10" cy="10" r="7"/><path d="M10 7v4l3 2" strokeLinecap="round"/></svg>
-        </div>
-      </div>
-    </div>
-  );
-
-  if (id === "pubbuddy") {
+  if (id === "charandevsecops") {
     return (
-      <div className="preview-canvas">
-        {commonPreview}
-        <div className="absolute bottom-3 left-3 flex gap-2">
-          {["Zurich", "Berlin", "Barcelona"].map((c) => (
-            <span key={c} className="rounded-md bg-white/5 px-2.5 py-1 text-[0.6rem] font-semibold text-muted">{c}</span>
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (id === "rankr") {
-    return (
-      <div className="preview-canvas">
-        {commonPreview}
-        <div className="absolute bottom-3 right-3 flex gap-1.5">
-          {["98% F1", "2.4k evals"].map((m) => (
-            <span key={m} className="rounded-md bg-white/5 px-2.5 py-1 text-[0.6rem] font-mono font-semibold text-muted">{m}</span>
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (id === "supportflow") {
-    return (
-      <div className="preview-canvas">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/5">
-            <svg className="h-8 w-8 text-white/70" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2}><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M3 7h14M9 5v14" strokeLinecap="round"/></svg>
+      <div className="project-visual inventory-visual" aria-hidden="true">
+        <div className="mock-window">
+          <div className="mock-topbar"><span /><span /><span /><i>INVENTORY / PRODUCTS</i></div>
+          <div className="inventory-layout">
+            <div className="mock-sidebar"><b>Workspace</b><span>Overview</span><strong>Products</strong><span>Reports</span></div>
+            <div className="mock-content">
+              <span className="mock-eyebrow">CATALOGUE</span>
+              <div className="mock-heading-line"><b>Product inventory</b><i>+ Add product</i></div>
+              <div className="mock-table">
+                <div className="mock-table-head"><span>PRODUCT</span><span>STATUS</span><span>QUANTITY</span></div>
+                {["item-row-a", "item-row-b", "item-row-c"].map((row, index) => (
+                  <div className="mock-table-row" key={row}>
+                    <span><i className={`mock-product-swatch swatch-${index}`} />Product item</span>
+                    <span className="mock-status">In stock</span>
+                    <span className="mock-quantity" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-        <div className="absolute bottom-3 left-3 flex gap-1.5">
-          {["AI triage", "SLA tracking"].map((m) => (
-            <span key={m} className="rounded-md bg-white/5 px-2.5 py-1 text-[0.6rem] font-semibold text-muted">{m}</span>
-          ))}
+      </div>
+    );
+  }
+
+  if (id === "flaskaaptry1") {
+    return (
+      <div className="project-visual notes-visual" aria-hidden="true">
+        <div className="notes-window">
+          <div className="mock-topbar"><span /><span /><span /><i>PERSONAL NOTES</i></div>
+          <div className="notes-layout">
+            <div className="notes-rail"><b>NOTES</b><span className="rail-active" /><span /><span /><span /></div>
+            <div className="notes-content">
+              <span className="mock-eyebrow">YOUR SPACE</span>
+              <b className="notes-title">A place for<br />the useful things.</b>
+              <div className="note-cards">
+                <div><i /><span>New note</span></div>
+                <div><i /><span>Saved thought</span></div>
+                <div><i /><span>Quick reminder</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     );
   }
-  return (
-    <div className="preview-canvas">
-      {commonPreview}
-      <div className="absolute bottom-3 right-3 flex gap-1.5">
-        {["38%", "+11pp"].map((m) => (
-          <span key={m} className="rounded-md bg-white/5 px-2.5 py-1 text-[0.6rem] font-mono font-semibold text-muted">{m}</span>
-        ))}
+
+  if (id === "spring-practice") {
+    return (
+      <div className="project-visual api-visual" aria-hidden="true">
+        <div className="api-window">
+          <div className="mock-topbar"><span /><span /><span /><i>STUDENT API / STRUCTURE</i></div>
+          <div className="api-content">
+            <span className="mock-eyebrow">LAYERED APPLICATION</span>
+            <div className="api-flow">
+              <div className="api-node"><i>01</i><b>Controller</b><span>HTTP routes</span></div>
+              <span className="api-connector">→</span>
+              <div className="api-node api-node-active"><i>02</i><b>Service</b><span>Business logic</span></div>
+              <span className="api-connector">→</span>
+              <div className="api-node"><i>03</i><b>Repository</b><span>Data access</span></div>
+            </div>
+            <div className="api-code-lines"><i /><i /><i /><i /></div>
+          </div>
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
+
+  return <div className="project-visual empty-visual" aria-hidden="true" />;
 }
